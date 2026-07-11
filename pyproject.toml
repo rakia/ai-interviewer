@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-interviewer"
+version = "0.1.0"
+description = "LangGraph AI job interviewer — workshop + production implementation"
+requires-python = ">=3.10"
+dependencies = [
+    "langgraph==1.2.7",
+    "langchain-google-genai==4.2.6",
+    "langchain-core==1.4.8",
+    "langgraph-checkpoint-sqlite==3.1.0",
+    "pydantic==2.13.4",
+    "pydantic-settings==2.14.2",
+    "typer==0.26.8",
+    "rich==15.0.0",
+    "aiosqlite==0.22.1",
+    "python-dotenv==1.2.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.1.1",
+    "pytest-asyncio==1.4.0",
+    "ruff==0.15.20",
+    "mypy==2.1.0",
+]
+
+[project.scripts]
+ai-interviewer = "ai_interviewer.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
