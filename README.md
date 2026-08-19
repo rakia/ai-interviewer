@@ -2,7 +2,7 @@
 
 **The live workshop session is available on YouTube:** [Watch Here](https://youtube.com/live/E7kZoRpHWvo)
 
-### A Hands-On Workshop (1h 30min)
+### A Hands-On Workshop
 
 **What we're building**: An AI Job Interviewer agent that conducts technical interviews, evaluates candidate answers, and adapts its questions based on performance.
 
