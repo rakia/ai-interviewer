@@ -38,7 +38,6 @@ MAX_QUESTIONS = 3
 interviewer_llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash", project=PROJECT_ID)
 evaluator_llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash", project=PROJECT_ID, temperature=0)
 
-
 def _extract_text(content) -> str:
     if isinstance(content, list):
         return " ".join(
@@ -46,13 +45,11 @@ def _extract_text(content) -> str:
         )
     return content or ""
 
-
 class ScoreResult(BaseModel):
     score: int = Field(ge=1, le=10)
     feedback: str
     probe_deeper: bool
     missing_concept: str | None = None
-
 
 @tool
 def evaluate_answer(question: str, answer: str) -> str:
@@ -63,9 +60,7 @@ def evaluate_answer(question: str, answer: str) -> str:
     )
     return result.model_dump_json()
 
-
 tools = [evaluate_answer]
-
 
 class InterviewState(TypedDict):
     messages: Annotated[list, add_messages]
@@ -73,7 +68,6 @@ class InterviewState(TypedDict):
     difficulty: str
     question_count: int
     scores: list[int]
-
 
 def interviewer_node(state: InterviewState) -> dict:
     llm_with_tools = interviewer_llm.bind_tools(tools)
@@ -89,9 +83,7 @@ def interviewer_node(state: InterviewState) -> dict:
     has_text = bool(_extract_text(response.content)) and not response.tool_calls
     return {"messages": [response], "question_count": state["question_count"] + (1 if has_text else 0)}
 
-
 tool_node = ToolNode(tools, handle_tool_errors=True)
-
 
 def score_collector_node(state: InterviewState) -> dict:
     last_tool_msg = next(
@@ -104,7 +96,6 @@ def score_collector_node(state: InterviewState) -> dict:
         return {"scores": state["scores"] + [result.score]}
     except Exception:
         return {}
-
 
 def after_score_collector(state: InterviewState) -> str:
     return END if state["question_count"] >= MAX_QUESTIONS else "interviewer"

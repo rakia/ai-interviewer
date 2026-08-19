@@ -37,7 +37,6 @@ from ai_interviewer.graph import build_graph
 
 console = Console()
 
-
 def render_scorecard(scores: list[int]) -> None:
     if not scores:
         return
@@ -46,7 +45,6 @@ def render_scorecard(scores: list[int]) -> None:
     for i, s in enumerate(scores):
         bar = "█" * s + "░" * (10 - s)
         console.print(f"  Q{i+1}: {bar} {s}/10")
-
 
 def main() -> None:
     config = get_config()

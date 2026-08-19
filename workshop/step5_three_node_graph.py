@@ -38,14 +38,12 @@ MAX_QUESTIONS = 3
 interviewer_llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash", project=PROJECT_ID)
 evaluator_llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash", project=PROJECT_ID, temperature=0)
 
-
 def _extract_text(content) -> str:
     if isinstance(content, list):
         return " ".join(
             b["text"] for b in content if isinstance(b, dict) and b.get("type") == "text"
         )
     return content or ""
-
 
 class ScoreResult(BaseModel):
     score: int = Field(ge=1, le=10)
@@ -63,9 +61,7 @@ def evaluate_answer(question: str, answer: str) -> str:
     )
     return result.model_dump_json()
 
-
 tools = [evaluate_answer]
-
 
 class InterviewState(TypedDict):
     messages: Annotated[list, add_messages]
@@ -73,7 +69,6 @@ class InterviewState(TypedDict):
     difficulty: str
     question_count: int
     scores: list[int]
-
 
 def interviewer_node(state: InterviewState) -> dict:
     llm_with_tools = interviewer_llm.bind_tools(tools)
@@ -88,7 +83,6 @@ def interviewer_node(state: InterviewState) -> dict:
     response = llm_with_tools.invoke([system] + state["messages"])
     has_text = bool(_extract_text(response.content)) and not response.tool_calls
     return {"messages": [response], "question_count": state["question_count"] + (1 if has_text else 0)}
-
 
 tool_node = ToolNode(tools, handle_tool_errors=True)
 

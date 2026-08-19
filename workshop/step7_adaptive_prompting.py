@@ -141,14 +141,12 @@ def build_graph(checkpointer: SqliteSaver):
     g.add_conditional_edges("score_collector", after_score_collector)
     return g.compile(checkpointer=checkpointer)
 
-
 if __name__ == "__main__":
     thread_id = str(uuid.uuid4())
     config = {"configurable": {"thread_id": thread_id}}
 
     with SqliteSaver.from_conn_string(DB_PATH) as checkpointer:
         app = build_graph(checkpointer)
-
         result = app.invoke(
             {
                 "messages": [HumanMessage(content="I'm ready.")],
