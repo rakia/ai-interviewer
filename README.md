@@ -1,6 +1,12 @@
-# Building AI Agents with LangGraph + Google Gemini
+# The YouTube video series:
 
-**The live workshop session is available on YouTube:** [Watch Here](https://youtube.com/live/E7kZoRpHWvo)
+**How to Turn a LangGraph AI Agent into a Real CLI Tool:** https://youtu.be/pqg4TVD3FSY
+
+**Building AI Agents with LangGraph + Google Gemini:** [Watch Here](https://youtube.com/live/E7kZoRpHWvo)
+
+**The AI Architecture Cheat Sheet: Models, Tools & MCP:** https://youtu.be/RJbOTFCX_u8
+
+**DeepSeek Harness Explained**: Why "Everything Is a Plugin" Changes EVERYTHING: https://youtu.be/pYcPKlbJCFo
 
 ### A Hands-On Workshop
 
