@@ -14,15 +14,10 @@ from rich.progress import BarColumn, Progress, TextColumn
 from .config import get_config
 from .graph import build_graph
 from .state import InterviewState
+from.checkpointer import make_checkpointer
 
 app = typer.Typer(help="AI Job Interviewer powered by LangGraph + Vertex AI Gemini")
 console = Console()
-
-
-@contextmanager
-def _checkpointer(db_path: str) -> Iterator[SqliteSaver]:
-    with SqliteSaver.from_conn_string(db_path) as cp:
-        yield cp
 
 
 def _print_scorecard(scores: list[int]) -> None:
@@ -70,7 +65,7 @@ def interview(
 
     run_config = {"configurable": {"thread_id": thread_id}}
 
-    with _checkpointer(config.db_path) as checkpointer:
+    with make_checkpointer(config) as checkpointer:
         interview_app = build_graph(config, checkpointer)
 
         if is_new:

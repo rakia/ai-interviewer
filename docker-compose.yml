@@ -1,0 +1,9 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: interviewer
+      POSTGRES_PASSWORD: local_dev_only
+      POSTGRES_DB: ai_interviewer
+    ports:
+      - "5432:5432"
