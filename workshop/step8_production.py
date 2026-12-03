@@ -34,6 +34,7 @@ from rich.console import Console
 
 from ai_interviewer.config import get_config
 from ai_interviewer.graph import build_graph
+from ai_interviewer.checkpointer import make_checkpointer
 
 console = Console()
 
@@ -55,7 +56,7 @@ def main() -> None:
     role = console.input("[bold]Job role:[/bold] ") or "Backend Engineer"
     difficulty = console.input("[bold]Difficulty (junior/senior/principal):[/bold] ") or "senior"
 
-    with SqliteSaver.from_conn_string(config.db_path) as checkpointer:
+    with make_checkpointer(config) as checkpointer:
         app = build_graph(config, checkpointer)
 
         result = app.invoke(

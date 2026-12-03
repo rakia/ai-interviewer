@@ -15,6 +15,7 @@ class InterviewConfig(BaseSettings):
 
     max_questions: int = 5
     db_path: str = "interviews.db"
+    database_url: str | None = None
 
 
 def get_config() -> InterviewConfig:
