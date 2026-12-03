@@ -7,8 +7,8 @@
 - Video 3: [**How to Turn a LangGraph AI Agent into a Real CLI Tool**](https://youtu.be/pqg4TVD3FSY)
 - Video 4: [**LangGraph Memory: Moving from SQLite to PostgreSQL**](https://youtu.be/bznVXI8CaGE)
 
-- **The AI Architecture Cheat Sheet: Models, Tools & MCP:** https://youtu.be/RJbOTFCX_u8
-- **DeepSeek Harness Explained**: Why "Everything Is a Plugin" Changes EVERYTHING: https://youtu.be/pYcPKlbJCFo
+- [**The AI Architecture Cheat Sheet: Models, Tools & MCP**](https://youtu.be/RJbOTFCX_u8)
+- [**DeepSeek Harness Explained**](https://youtu.be/pYcPKlbJCFo) Why "Everything Is a Plugin" Changes EVERYTHING
 
 ### The Project Layout
 
