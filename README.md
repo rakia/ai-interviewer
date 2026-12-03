@@ -12,7 +12,7 @@
 
 ## 🎁 Get the Agentic Engineering Bootcamp with a discount - available for a limited time:
 Coupon: AI_ASSISTED_ENG_17_N
-Enroll here 👉 https://www.udemy.com/course/agentic-ai-software-engineering/?couponCode=AI_ASSISTED_ENG_17_N
+- Enroll here 👉 https://www.udemy.com/course/agentic-ai-software-engineering/?couponCode=AI_ASSISTED_ENG_17_N
 
 ### The Project Layout
 
