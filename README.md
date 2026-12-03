@@ -2,9 +2,9 @@
 
 **The hands-on workshop sessions are available here:**
 
-- Video 1: (**How to Build an AI Agent Job Interviewer with LangGraph**) [https://youtu.be/V8I46A3IWlk]
-- Video 2: [**The LangGraph AI Agent Cheat Sheet: 9 Packages, 6 Jobs**] (https://youtu.be/aDLhOd6vbtY)
-- Video 3: [**How to Turn a LangGraph AI Agent into a Real CLI Tool**] (https://youtu.be/pqg4TVD3FSY)
+- Video 1: **How to Build an AI Agent Job Interviewer with LangGraph** [https://youtu.be/V8I46A3IWlk]
+- Video 2: [**The LangGraph AI Agent Cheat Sheet: 9 Packages, 6 Jobs** (https://youtu.be/aDLhOd6vbtY)
+- Video 3: [**How to Turn a LangGraph AI Agent into a Real CLI Tool**](https://youtu.be/pqg4TVD3FSY)
 - Video 4: [**LangGraph Memory: Moving from SQLite to PostgreSQL**] (https://youtu.be/bznVXI8CaGE)
 
 - **The AI Architecture Cheat Sheet: Models, Tools & MCP:** https://youtu.be/RJbOTFCX_u8
