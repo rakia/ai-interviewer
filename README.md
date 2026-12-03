@@ -10,6 +10,10 @@
 - [**The AI Architecture Cheat Sheet: Models, Tools & MCP**](https://youtu.be/RJbOTFCX_u8)
 - [**DeepSeek Harness Explained**](https://youtu.be/pYcPKlbJCFo) Why "Everything Is a Plugin" Changes EVERYTHING
 
+## 🎁 Get the Agentic Engineering Bootcamp with a discount - available for a limited time:
+Coupon: AI_ASSISTED_ENG_17_N
+Enroll here 👉 https://www.udemy.com/course/agentic-ai-software-engineering/?couponCode=AI_ASSISTED_ENG_17_N
+
 ### The Project Layout
 
 ```
