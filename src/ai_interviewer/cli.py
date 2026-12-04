@@ -84,8 +84,15 @@ def interview(
 
         while True:
             ai_msg = result["messages"][-1]
-            if ai_msg.content and not getattr(ai_msg, "tool_calls", None):
-                console.print(f"\n[bold cyan]Interviewer:[/bold cyan] {ai_msg.content}")
+            content = ai_msg.content
+            if isinstance(content, list):
+                content = " ".join(
+                    block["text"]
+                    for block in content
+                    if isinstance(block, dict) and block.get("type") == "text"
+                )
+            if content and not getattr(ai_msg, "tool_calls", None):
+                console.print(f"\n[bold cyan]Interviewer:[/bold cyan] {content}")
 
             if result["question_count"] >= config.max_questions:
                 _print_scorecard(result["scores"])
