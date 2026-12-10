@@ -6,4 +6,4 @@ services:
       POSTGRES_PASSWORD: local_dev_only
       POSTGRES_DB: ai_interviewer
     ports:
-      - "5432:5432"
+      - "5433:5432"
