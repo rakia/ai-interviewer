@@ -33,7 +33,7 @@ def make_evaluate_answer_tool(config: InterviewConfig):
     @tool
     def evaluate_answer(question: str, answer: str) -> str:
         """Evaluate a candidate's interview answer. Returns a JSON-encoded ScoreResult."""
-        structured = evaluator_llm.with_structured_output(ScoreResult, method="json_schema")
+        structured = evaluator_llm.with_structured_output(ScoreResult)
         result: ScoreResult = structured.invoke(
             f"Interview question: {question}\n\n"
             f"Candidate answer: {answer}\n\n"
