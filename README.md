@@ -112,22 +112,16 @@ Expected: the LLM prints one technical interview question. If you see a `PERMISS
 .venv/bin/python workshop/step8_production.py
 ```
 
-Or use the installed CLI:
+Or use the installed CLI. The CLI accepts options directly:
 
 ```bash
-.venv/bin/ai-interviewer interview
-```
-
-The CLI accepts options directly:
-
-```bash
-.venv/bin/ai-interviewer interview --name Alice --role "Backend Engineer" --difficulty senior
+.venv/bin/ai-interviewer --name Alice --role "Backend Engineer" --difficulty senior
 ```
 
 To **resume a paused session**, copy the `thread_id` printed when you quit and pass it:
 
 ```bash
-.venv/bin/ai-interviewer interview --thread-id <thread_id>
+.venv/bin/ai-interviewer --thread-id <thread_id>
 ```
 
 ---
